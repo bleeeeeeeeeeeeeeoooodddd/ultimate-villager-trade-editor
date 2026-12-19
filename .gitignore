@@ -1,0 +1,20 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Fabric dev environment
+run/
+remappedSrc/
+
+# OS
+.DS_Store
+*.log
