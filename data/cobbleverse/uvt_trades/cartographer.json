@@ -1,0 +1,41 @@
+{
+  "defaults": {
+    "max_uses": 4,
+    "villager_experience": 10,
+    "price_multiplier": 0.2
+  },
+  "trades": [
+    {
+      "id": "nether_city_explorer_map",
+      "action": "add",
+      "level": 3,
+      "probability": 100,
+      "buy": { "item": "minecraft:emerald", "count": 5 },
+      "buy_b": { "item": "minecraft:compass" },
+      "map": {
+        "structure": "repurposed_structures:city_nether",
+        "dimension": "minecraft:the_nether",
+        "display_name": "Nether City Explorer Map",
+        "decoration": "minecraft:target_x",
+        "scale": 2,
+        "search_radius": 100
+      }
+    },
+    {
+      "id": "ancient_end_city_explorer_map",
+      "action": "add",
+      "level": 4,
+      "probability": 100,
+      "buy": { "item": "minecraft:emerald", "count": 16 },
+      "buy_b": { "item": "minecraft:compass" },
+      "map": {
+        "structure": "repurposed_structures:ancient_city_end",
+        "dimension": "minecraft:the_end",
+        "display_name": "Ancient End City Explorer Map",
+        "decoration": "minecraft:target_x",
+        "scale": 2,
+        "search_radius": 100
+      }
+    }
+  ]
+}

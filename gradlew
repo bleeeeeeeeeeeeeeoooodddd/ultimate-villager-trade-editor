@@ -31,30 +31,30 @@
 #
 #           ksh Gradle
 #
-#   Busybox and similar reduced shells will NOT work, because this script
-#   requires all of these POSIX shell features:
+#       Busybox and similar reduced shells will NOT work, because this script
+#       requires all of these POSIX shell features:
 #         * functions;
-#         * expansions «$var», «${var:-default}», «${var+SET}»,
+#         * expansions «$var», «${var}», «${var:-default}», «${var+SET}»,
 #           «${var#prefix}», «${var%suffix}», and «$( cmd )»;
 #         * compound commands having a testable exit status, especially «case»;
-#         * several built-in commands «command», «set», and «ulimit».
+#         * various built-in commands including «command», «set», and «ulimit».
 #
 #   Important for patching:
 #
 #   (2) This script targets any POSIX shell, so it avoids extensions provided
 #       by Bash, Ksh, etc; in particular arrays are avoided.
 #
-#   "The traditional practice" of packing multiple parameters into a
-#   space-separated string is a well documented source of bugs and security
-#   problems, so this is (mostly) avoided, by progressively accumulating
-#       options in "$@", and eventually passing them to Java.
+#       The "traditional" practice of packing multiple parameters into a
+#       space-separated string is a well documented source of bugs and security
+#       problems, so this is (mostly) avoided, by progressively accumulating
+#       options in "$@", and eventually passing that to Java.
 #
-#   Where the inherited environment variables (DEFAULT_JVM_OPTS, JAVA_OPTS,
-#   and GRADLE_OPTS) rely on word-splitting, this is performed explicitly;
-#   see the in-line comments for details.
+#       Where the inherited environment variables (DEFAULT_JVM_OPTS, JAVA_OPTS,
+#       and GRADLE_OPTS) rely on word-splitting, this is performed explicitly;
+#       see the in-line comments for details.
 #
-#   There are tweaks for specific operating systems such as AIX, CygWin,
-#   Darwin, MinGW, and NonStop.
+#       There are tweaks for specific operating systems such as AIX, CygWin,
+#       Darwin, MinGW, and NonStop.
 #
 #   (3) This script is generated from the Groovy template
 #       https://github.com/gradle/gradle/blob/HEAD/platforms/jvm/plugins-application/src/main/resources/org/gradle/api/internal/plugins/unixStartScript.txt
@@ -157,7 +157,7 @@ if ! "$cygwin" && ! "$darwin" && ! "$nonstop" ; then
         # In POSIX sh, ulimit -n is undefined. That's why the result is checked to see if it worked.
         # shellcheck disable=SC2039,SC3045
         ulimit -n "$MAX_FD" ||
-            warn "Could not set maximum file descriptor limit"
+            warn "Could not set maximum file descriptor limit to $MAX_FD"
     esac
 fi
 
@@ -166,7 +166,7 @@ fi
 #   * the main class name
 #   * -classpath
 #   * -D...appname settings
-#   * -Dorg.gradle.appname settings
+#   * --module-path (only if needed)
 #   * DEFAULT_JVM_OPTS, JAVA_OPTS, and GRADLE_OPTS environment variables.
 
 # For Cygwin or MSYS, switch paths to Windows format before running java
@@ -189,7 +189,12 @@ if "$cygwin" || "$msys" ; then
             arg=$( cygpath --path --ignore --mixed "$arg" )
         fi
         # Roll the args list around exactly as many times as the number of
-        # positional parameters, so that the last one is not lost.
+        # args, so each arg winds up back in the position where it started, but
+        # possibly modified.
+        #
+        # NB: a `for` loop captures its iteration list before it begins, so
+        # changing the positional parameters here affects neither the number of
+        # iterations, nor the values presented in `arg`.
         shift                   # remove old arg
         set -- "$@" "$arg"      # push replacement arg
     done
@@ -241,6 +246,6 @@ eval "set -- $(
         xargs -n1 |
         sed ' s~[^-[:alnum:]+,./:=@_]~\\&~g; ' |
         tr '\n' ' '
-    )' '"$@"'
+    )" '"$@"'
 
 exec "$JAVACMD" "$@"
